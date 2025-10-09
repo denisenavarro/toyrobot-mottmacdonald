@@ -4,13 +4,10 @@
 
 import { Position } from "./Position";
 
-export interface Board{
-    isAValidPosition(posi: Position): boolean;
-}
-
-export class GameBoard implements Board{
+export class GameBoard {
     private readonly rows: number;
     private readonly cols: number;
+    private walls: Set<string> = new Set();
 
     constructor(rows=5, cols=5){
         this.rows=rows;
@@ -23,5 +20,17 @@ export class GameBoard implements Board{
 
         return !(x<0 || y<0 || x>=this.cols || y>=this.rows);
     }
+
+    placeWall(posi: Position): void {
+        if(!this.isAValidPosition(posi)) return;
+        const wallInPosi = `${posi.x},${posi.y}`;
+        if(!this.hasWall(posi)) this.walls.add(wallInPosi);
+    }
+
+    hasWall(posi: Position): boolean{
+        return this.walls.has(`${posi.x},${posi.y}`);
+    }
+
+
 }
 
