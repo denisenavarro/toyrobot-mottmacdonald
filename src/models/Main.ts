@@ -1,3 +1,10 @@
+/**
+ * This file provides a CLI that lets the user interact with the Toy Robot Game in real time.
+ * The game will continue till the user execute the command EXIT.
+ * It uses Node's readline module in order to have an interactive console input.
+ * All the commands that the user introduces will be managed by the Game class.
+ */
+
 import readline from "readline";
 import { Game } from "./Game";
 import { GameBoard } from "./GameBoard";
@@ -7,16 +14,22 @@ const rl = readline.createInterface({
   output: process.stdout,
 });
 
-console.log("Toy Robot Simulator");
-console.log("Available commands:");
-console.log("PLACE_ROBOT row,col,facing");
-console.log("PLACE_WALL row,col");
-console.log("MOVE, LEFT, RIGHT, REPORT, EXIT");
-console.log("Example: PLACE_ROBOT 2,3,NORTH");
+console.log(`
+Toy Robot Simulator
+Available commands:
+  • PLACE_ROBOT row,col,facing
+  • PLACE_WALL row,col
+  • MOVE, LEFT, RIGHT, REPORT, EXIT
+Example:
+  PLACE_ROBOT 2,3,NORTH
+`);
 
+
+//Initialize the borard to its corresponding size 5x5
 const board = new GameBoard(5, 5); 
 const game = new Game(board); 
 
+//This function is called in a recursively way in order to process each command and to have an interactive session in the game.
 function prompt(): void {
   rl.question(": ", (input) => {
     const _input = input.trim();
@@ -27,7 +40,7 @@ function prompt(): void {
     }
 
     if (_input.toUpperCase() === "EXIT") {
-      console.log("Exiting simulator...");
+      console.log("Exiting game simulator...Bye bye :)");
       rl.close();
       return;
     }

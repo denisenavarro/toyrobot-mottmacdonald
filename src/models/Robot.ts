@@ -1,5 +1,6 @@
 /**
- * TODO: Add comments about the code
+ * The Robot class represents the subject that moves across the Game Board.
+ * It keeps track of its current position, facing direction and also has methods to move, change orientation and report the current state.
  */
 
 import { Position } from "./Position";
@@ -18,6 +19,8 @@ export class Robot{
     }
 
     /*Setter */
+    // Updates the robot's position and facing direction
+    // Returns true if the parameters are valid and has updated its state correctly, if not returns false
     setPosition(posi: Position, direc: Direction): boolean {
         if (!posi || direc === undefined) return false;
         this.posi = posi;
@@ -26,14 +29,17 @@ export class Robot{
     }
 
     /*Getters */
+    //If it exists it returns the current position of the toy robot.
     getPosition(): Position | undefined {
         return this.posi;
     }
 
+    //If it exists it returns the current facing direction of the toy robot.
     getDirection(): Direction | undefined {
         return this.direc;
     }
 
+    //The robot moves one step forward if it's possible, if the robot is not placed or there is a wall the movement is ignored.
     moveToPlace(board: GameBoard): boolean{
         if (!this.posi || this.direc === undefined) return false;
 
@@ -43,6 +49,8 @@ export class Robot{
         return true;
     }
 
+    //Calculation of the next position based on the current direction
+    //Wraps around the edges so the toy robot reappears on the opposite side.
     private followingPosition(): Position{
         const following = this.posi!.replication();
         if(this.direc === Direction.North) following.updatePos(0,1);
@@ -51,6 +59,7 @@ export class Robot{
         else if(this.direc === Direction.West) following.updatePos(-1,0);
 
         const max = 5;
+        //Wrapping logic
         if (following.x < 0) following.x = max - 1;
         else if (following.x >= max) following.x = 0;
         if (following.y < 0) following.y = max - 1;
@@ -59,18 +68,23 @@ export class Robot{
         return following;
     }
 
+    //Rotates the robot 90° to the left (clockwise)
     rotationToLeft(): boolean{
         if(this.direc === undefined) return false;
         this.direc = DirectionsUtils.leftDirection(this.direc);
         return true;
     }
 
+    //Rotates the robot 90° to the right (clockwise)
     rotationToRight(): boolean{
         if(this.direc === undefined) return false;
         this.direc = DirectionsUtils.rightDirection(this.direc);
         return true;
     }
 
+    // Reports the current state of the robot: position and facing direction
+    // Example: 2,3,NORTH
+    // It also handles if the robot has not been placed yet.
     report(): string{
         if (!this.posi || this.direc === undefined) return "The robot was not placed.";
         return `${this.posi.x+1},${this.posi.y+1},${Direction[this.direc].toUpperCase()}`;

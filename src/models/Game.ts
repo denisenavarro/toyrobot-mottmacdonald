@@ -1,3 +1,8 @@
+/**
+ * The Game class acts like a connector between the GameBoard and the Robot.
+ * With the text commands it receives, it validates them and runs the corresponding action.
+ */
+
 import { GameBoard } from "./GameBoard";
 import { Robot } from "./Robot";
 import { Position } from "./Position";
@@ -14,16 +19,22 @@ export class Game {
         this.robot = robot;
     }
 
+    //Places the robot in the board if the position passed is valid, if 
+    // the robot is already on the board it repositions it and if there is no robot
+    // it creates one.
     placeRobotInBoard(posi: Position, direc: Direction): void{
         if(!this.gameBoard.isAValidPosition(posi)) return;
         if(!this.robot) this.robot = new Robot(posi, direc);
         else this.robot.setPosition(posi, direc);
     }
 
+    //Function that executes every single action that exists in the CommandTypes passed by the user
+    //It returns a string if the action is REPORT
     evaluate(input: string): string | void {
         const [command, arg] = input.trim().split(" ");
         const cmd = command.toUpperCase();
 
+        //Validation of the command
         const validCommand = Object.values(CommandTypes);
         if(!validCommand.includes(cmd as CommandTypes)) return;
 
@@ -64,6 +75,7 @@ export class Game {
 
     }
 
+    // This function runs a sequence of commands in the order the user introduces them.
     execute(commands: string[]): void{
         for(const command of commands) this.evaluate(command);
     }
