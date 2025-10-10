@@ -1,33 +1,38 @@
 {
   "name": "toyrobot-mottmacdonald",
   "version": "1.0.0",
-  "description": "Toy Robot game development and tests",
-  "main": "index.js",
+  "description": "Toy Robot Game simulation (TypeScript implementation of the Mott MacDonald backend test).",
+  "main": "dist/models/main.js",
   "scripts": {
     "build": "tsc",
-    "start": "node dist/main.js",
-    "start:dev": "ts-node src/main.ts",
-    "test": "jest"                             
+    "start": "node dist/models/main.js",
+    "start:dev": "ts-node src/models/main.ts",
+    "test": "jest --passWithNoTests",
+    "format": "prettier . --write",
+    "lint": "eslint src/ --ext .ts,.tsx --fix --no-ignore"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/denisenavarro/toyrobot-mottmacdonald.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": ["toy", "robot", "typescript", "backend", "test"],
+  "author": "Denise Navarro",
+  "license": "MIT",
   "bugs": {
     "url": "https://github.com/denisenavarro/toyrobot-mottmacdonald/issues"
   },
   "homepage": "https://github.com/denisenavarro/toyrobot-mottmacdonald#readme",
   "dependencies": {
     "@types/node": "^24.7.0",
-    "ts-node": "^10.9.2",
     "typescript": "^5.9.3"
   },
   "devDependencies": {
     "@types/jest": "^30.0.0",
     "jest": "^30.2.0",
-    "ts-jest": "^29.4.4"
+    "ts-jest": "^29.4.4",
+    "ts-node": "^10.9.2",
+    "nodemon": "^3.1.0",
+    "prettier": "^3.2.0",
+    "eslint": "^9.0.0"
   }
 }
